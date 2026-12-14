@@ -1,0 +1,551 @@
+{
+  "currency": "RUB",
+  "sites": [
+    {
+      "slug": "own-store",
+      "display_name": "Мастерская «Кожа и буквы»",
+      "base_url": "http://demo-sites/own-store",
+      "products": [
+        {
+          "slug": "album-a4-horizontal",
+          "title": "Фотоальбом А4 горизонтальный, натуральная кожа",
+          "brand": "Кожа и буквы",
+          "gtin": "4601234567893",
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 40,
+            "personalization": "none"
+          },
+          "production_time_days": 7,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "12900.00"
+            },
+            "v2": {
+              "price": "13400.00"
+            }
+          }
+        },
+        {
+          "slug": "album-square-28",
+          "title": "Фотоальбом 28×28, натуральная кожа, 60 листов",
+          "brand": "Кожа и буквы",
+          "gtin": "4601234567909",
+          "config": {
+            "product_type": "photo_album",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "volume_pages": 60,
+            "personalization": "none"
+          },
+          "production_time_days": 10,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "15400.00"
+            },
+            "v2": {
+              "price": "15400.00"
+            }
+          }
+        },
+        {
+          "slug": "coin-album-optima",
+          "title": "Папка-альбом для монет «Оптима», 10 листов",
+          "brand": "Кожа и буквы",
+          "gtin": "4601234567916",
+          "config": {
+            "product_type": "coin_album",
+            "format": "optima",
+            "cover_material": "natural_leather",
+            "personalization": "name_or_monogram"
+          },
+          "production_time_days": 5,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "4900.00"
+            },
+            "v2": {
+              "price": "4900.00"
+            }
+          }
+        },
+        {
+          "slug": "album-a4-80",
+          "title": "Фотоальбом А4 горизонтальный, 80 страниц, натуральная кожа",
+          "brand": "Кожа и буквы",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 80,
+            "personalization": "none"
+          },
+          "production_time_days": 12,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "18900.00"
+            },
+            "v2": {
+              "price": "18900.00"
+            }
+          }
+        },
+        {
+          "slug": "album-square-28-wedding",
+          "title": "Свадебный фотоальбом 28×28, монограмма, 80 страниц",
+          "brand": "Кожа и буквы",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_album",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "volume_pages": 80,
+            "personalization": "name_or_monogram"
+          },
+          "production_time_days": 14,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "27500.00"
+            },
+            "v2": {
+              "price": "27500.00"
+            }
+          }
+        },
+        {
+          "slug": "family-book-a4",
+          "title": "Родовая книга А4, 400 страниц, натуральная кожа",
+          "brand": "Кожа и буквы",
+          "gtin": null,
+          "config": {
+            "product_type": "family_book",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 400,
+            "personalization": "none"
+          },
+          "production_time_days": 21,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "31000.00"
+            },
+            "v2": {
+              "price": "31000.00"
+            }
+          }
+        },
+        {
+          "slug": "frame-10x15",
+          "title": "Фоторамка 10×15, натуральная кожа",
+          "brand": "Кожа и буквы",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_frame",
+            "format": "10x15",
+            "cover_material": "natural_leather"
+          },
+          "production_time_days": 5,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "3400.00"
+            },
+            "v2": {
+              "price": "3400.00"
+            }
+          }
+        },
+        {
+          "slug": "watch-case",
+          "title": "Футляр для часов, натуральная кожа",
+          "brand": "Кожа и буквы",
+          "gtin": null,
+          "config": {
+            "product_type": "case_packaging",
+            "cover_material": "natural_leather"
+          },
+          "production_time_days": 7,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "8900.00"
+            },
+            "v2": {
+              "present": false
+            }
+          }
+        }
+      ],
+      "markup": "json_ld"
+    },
+    {
+      "slug": "competitor-a",
+      "display_name": "Кожевенная мастерская «Артель»",
+      "base_url": "http://demo-sites/competitor-a",
+      "products": [
+        {
+          "slug": "album-a4-horizontal",
+          "title": "Фотоальбом А4 горизонтальный, кожа",
+          "brand": "Артель",
+          "gtin": "4601234567893",
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 40,
+            "personalization": "none"
+          },
+          "production_time_days": 14,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "11900.00"
+            },
+            "v2": {
+              "price": "11900.00"
+            }
+          }
+        },
+        {
+          "slug": "album-square-28",
+          "title": "Фотоальбом квадратный 28×28, кожа",
+          "brand": "Артель",
+          "gtin": "4601234567909",
+          "config": {
+            "product_type": "photo_album",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "volume_pages": 60,
+            "personalization": "none"
+          },
+          "production_time_days": 12,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "16200.00"
+            },
+            "v2": {
+              "price": "15400.00"
+            }
+          }
+        },
+        {
+          "slug": "coin-album-optima",
+          "title": "Альбом для монет «Оптима», 10 листов",
+          "brand": "Артель",
+          "gtin": "4601234567916",
+          "config": {
+            "product_type": "coin_album",
+            "format": "optima",
+            "cover_material": "natural_leather",
+            "personalization": "name_or_monogram"
+          },
+          "production_time_days": 9,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "4550.00"
+            },
+            "v2": {
+              "price": "4550.00"
+            }
+          }
+        },
+        {
+          "slug": "album-a4-80",
+          "title": "Фотоальбом А4, 80 страниц, кожа",
+          "brand": "Артель",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 80,
+            "personalization": "none"
+          },
+          "production_time_days": 16,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "17500.00"
+            },
+            "v2": {
+              "price": "17500.00"
+            }
+          }
+        },
+        {
+          "slug": "album-square-28-wedding",
+          "title": "Свадебный альбом 28×28, монограмма, 80 страниц",
+          "brand": "Артель",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_album",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "volume_pages": 80,
+            "personalization": "name_or_monogram"
+          },
+          "production_time_days": 18,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "26000.00"
+            },
+            "v2": {
+              "price": "26000.00"
+            }
+          }
+        },
+        {
+          "slug": "family-book-a4",
+          "title": "Родовая книга А4, 400 страниц, кожа",
+          "brand": "Артель",
+          "gtin": null,
+          "config": {
+            "product_type": "family_book",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 400,
+            "personalization": "none"
+          },
+          "production_time_days": 20,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "28500.00"
+            },
+            "v2": {
+              "price": "28500.00"
+            }
+          }
+        },
+        {
+          "slug": "frame-13x18",
+          "title": "Фоторамка 13×18, кожа",
+          "brand": "Артель",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_frame",
+            "format": "13x18",
+            "cover_material": "natural_leather"
+          },
+          "production_time_days": 6,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "3900.00"
+            },
+            "v2": {
+              "price": "3900.00"
+            }
+          }
+        }
+      ],
+      "markup": "json_ld"
+    },
+    {
+      "slug": "competitor-b",
+      "display_name": "Кожевный дом «Вереск»",
+      "base_url": "http://demo-sites/competitor-b",
+      "markup": "microdata",
+      "products": [
+        {
+          "slug": "album-a4-horizontal",
+          "title": "Фотоальбом А4, гладкая кожа",
+          "brand": "Вереск",
+          "gtin": "4601234567893",
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 40,
+            "personalization": "none"
+          },
+          "production_time_days": 11,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "14200.00"
+            },
+            "v2": {
+              "price": "14200.00"
+            }
+          }
+        },
+        {
+          "slug": "album-a4-80",
+          "title": "Фотоальбом А4, 80 страниц, гладкая кожа",
+          "brand": "Вереск",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 80,
+            "personalization": "none"
+          },
+          "production_time_days": 13,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "19900.00"
+            },
+            "v2": {
+              "price": "19900.00"
+            }
+          }
+        },
+        {
+          "slug": "photo-book-28",
+          "title": "Фотокнига 28×28, 60 листов",
+          "brand": "Вереск",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_book",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "volume_pages": 60,
+            "personalization": "none"
+          },
+          "production_time_days": 15,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "15800.00"
+            },
+            "v2": {
+              "price": "15800.00"
+            }
+          }
+        },
+        {
+          "slug": "frame-13x18",
+          "title": "Рамка 13×18, кожа",
+          "brand": "Вереск",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_frame",
+            "format": "13x18",
+            "cover_material": "natural_leather"
+          },
+          "production_time_days": 7,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "4200.00"
+            },
+            "v2": {
+              "price": "4200.00"
+            }
+          }
+        },
+        {
+          "slug": "passport-cover",
+          "title": "Обложка для паспорта, кожа",
+          "brand": "Вереск",
+          "gtin": null,
+          "config": {
+            "product_type": "document_folder",
+            "cover_material": "natural_leather"
+          },
+          "production_time_days": 4,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "2800.00"
+            },
+            "v2": {
+              "price": "2800.00"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "slug": "competitor-c",
+      "display_name": "Мастерская «Тиснение»",
+      "base_url": "http://demo-sites/competitor-c",
+      "markup": "html",
+      "products": [
+        {
+          "slug": "album-a4-horizontal",
+          "title": "Фотоальбом А4 горизонтальный",
+          "brand": "Тиснение",
+          "gtin": "4601234567893",
+          "config": {
+            "product_type": "photo_album",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 40,
+            "personalization": "none"
+          },
+          "production_time_days": 9,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "12500.00"
+            },
+            "v2": {
+              "price": "11900.00"
+            }
+          }
+        },
+        {
+          "slug": "album-square-28",
+          "title": "Фотоальбом 28×28",
+          "brand": "Тиснение",
+          "gtin": "4601234567909",
+          "config": {
+            "product_type": "photo_album",
+            "format": "28x28",
+            "cover_material": "natural_leather",
+            "personalization": "none"
+          },
+          "production_time_days": 13,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "16000.00"
+            },
+            "v2": {
+              "price": "16000.00"
+            }
+          }
+        },
+        {
+          "slug": "photo-book-a4",
+          "title": "Фотокнига А4, 40 страниц",
+          "brand": "Тиснение",
+          "gtin": null,
+          "config": {
+            "product_type": "photo_book",
+            "format": "A4",
+            "cover_material": "natural_leather",
+            "volume_pages": 40,
+            "personalization": "none"
+          },
+          "production_time_days": 18,
+          "availability": "made_to_order",
+          "versions": {
+            "v1": {
+              "price": "18900.00"
+            },
+            "v2": {
+              "price": "18900.00"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

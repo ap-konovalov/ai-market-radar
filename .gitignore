@@ -1,0 +1,28 @@
+# Реальные данные бизнеса автора — никогда не публикуются (DATA_SOURCE_POLICY §4)
+private-data/
+
+# Секреты: в репозитории только .env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Генерируемые демо-сайты и временные файлы сборки видео
+demo-sites/build/
+docs/demo/build/
+
+# IDE и macOS
+.idea/
+.DS_Store
+
+# Служебный лог сессии ассистента
+err-log
