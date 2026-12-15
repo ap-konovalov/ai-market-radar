@@ -5,6 +5,9 @@ from contextlib import AbstractContextManager, contextmanager, nullcontext
 from typing import Any, Protocol
 
 from app.core.config import Settings, get_settings
+from app.core.logging import get_logger
+
+log = get_logger("core.tracing")
 
 
 class Tracer(Protocol):
@@ -144,8 +147,20 @@ class LangfuseTracer:
         return self._client.get_current_observation_id()
 
     def trace_url(self) -> str | None:
-        """Возвращает ссылку на запись хода анализа для интерфейса."""
-        return self._client.get_trace_url(trace_id=self.trace_id)
+        """Возвращает ссылку на запись хода анализа для интерфейса.
+
+        Langfuse запрашивает id проекта по сети: если сервис недоступен или ключи
+        отклонены, прогон не должен падать — просто останется без ссылки на трейс.
+        """
+        try:
+            return self._client.get_trace_url(trace_id=self.trace_id)
+        except Exception as exc:  # noqa: BLE001
+            log.warning(
+                "Не удалось получить ссылку на трейс Langfuse: %s",
+                str(exc)[:200],
+                extra={"trace_id": self.trace_id},
+            )
+            return None
 
     def flush(self) -> None:
         """Отправляет накопленные сведения, прежде чем приложение завершится."""

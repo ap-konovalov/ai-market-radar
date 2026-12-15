@@ -9,7 +9,7 @@ import pytest
 from app.agents.graph import run_research
 from app.core.config import Settings
 from app.core.llm import StubLlm, strip_json_fence
-from app.core.tracing import NullTracer, create_tracer
+from app.core.tracing import LangfuseTracer, NullTracer, create_tracer
 
 
 class FakeSpan:
@@ -124,3 +124,22 @@ def test_inner_backticks_are_preserved() -> None:
     raw = '```json\n{"a": "x```y"}\n```'
 
     assert strip_json_fence(raw) == '{"a": "x```y"}'
+
+
+class _FailingLangfuseClient:
+    """Клиент Langfuse, который не может получить ссылку на трейс."""
+
+    def create_trace_id(self) -> str:
+        """Возвращает id трейса, как настоящий клиент."""
+        return "trace-1"
+
+    def get_trace_url(self, trace_id: str) -> str:
+        """Имитирует отказ сервиса Langfuse."""
+        raise RuntimeError("403 Forbidden")
+
+
+def test_trace_url_failure_does_not_break_run() -> None:
+    """Недоступный Langfuse не роняет прогон: ссылки на трейс просто нет."""
+    tracer = LangfuseTracer(_FailingLangfuseClient())
+
+    assert tracer.trace_url() is None
