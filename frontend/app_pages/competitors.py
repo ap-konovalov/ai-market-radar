@@ -89,15 +89,20 @@ with st.form("add_competitor"):
             min_value=0.0,
             max_value=60.0,
             value=1.0,
-            help="Пауза снижает нагрузку на сайт. Оставьте значение по умолчанию, если не знаете, что выбрать.",
+            help=(
+                "Пауза снижает нагрузку на сайт. Оставьте значение по умолчанию, "
+                "если не знаете, что выбрать."
+            ),
         )
     permission = st.checkbox("Я проверил правила сайта и могу собирать открытые данные.")
-    submitted = st.form_submit_button(
-        "Добавить конкурента",
-        disabled=not (name.strip() and url.strip() and permission),
-    )
+    confirmed = st.checkbox("Я проверил правильность названия и адреса сайта.")
+    submitted = st.form_submit_button("Добавить конкурента")
 
-if submitted:
+if submitted and not (name.strip() and url.strip()):
+    st.warning("Укажите название и адрес сайта.")
+elif submitted and not (permission and confirmed):
+    st.warning("Подтвердите проверку правил сайта, названия и адреса.")
+elif submitted:
     try:
         post_json(
             f"/api/v1/projects/{project_id}/sources/competitors",
@@ -110,10 +115,13 @@ if submitted:
                 "terms_review_status": "reviewed_allowed",
             },
         )
-        st.success(f"Конкурент «{name.strip()}» добавлен.")
+        st.session_state["competitor_added_message"] = f"Конкурент «{name.strip()}» добавлен."
         st.rerun()
     except ApiError as exc:
         st.error(f"Не удалось добавить сайт: {exc}")
+
+if message := st.session_state.pop("competitor_added_message", None):
+    st.success(message)
 
 with st.expander("Добавить демо-сайты"):
     st.write(
@@ -192,12 +200,18 @@ if result is not None:
     )
 
 st.subheader("Подключённые сайты")
-st.caption("Список загружается при открытии страницы и обновляется после добавления сайта или сбора.")
+st.caption(
+    "Список загружается при открытии страницы и обновляется после добавления сайта или сбора."
+)
 if not health:
     st.info("Пока не подключены сайты. Добавьте свой магазин и хотя бы одного конкурента.")
 else:
     status_names = {"draft": "добавлен", "active": "в работе", "paused": "приостановлен"}
-    job_names = {"completed": "сбор завершён", "failed": "сбор завершился с ошибкой", "cancelled": "сбор остановлен"}
+    job_names = {
+        "completed": "сбор завершён",
+        "failed": "сбор завершился с ошибкой",
+        "cancelled": "сбор остановлен",
+    }
     st.dataframe(
         [
             {

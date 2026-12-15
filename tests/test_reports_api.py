@@ -14,15 +14,16 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.rag.dependencies import get_search_context
 from app.core.config import Settings
 from app.core.llm import StubLlm
 from app.crawling.extractors.models import ExtractedProduct
+from app.rag.dependencies import get_search_context
 from app.rag.embedder import HashingEmbedder
 from app.rag.index import QdrantIndex
 from app.rag.pipeline import make_retriever
 from app.rag.service import SearchContext
 from app.storage.models.enums import AvailabilityStatus, ExtractionMethod
+from app.storage.repositories import agents as agents_repo
 from app.storage.repositories import catalog as catalog_repo
 
 RC1 = {
@@ -215,15 +216,23 @@ def test_compare_two_runs_counts_and_titles(
     project_id = _ready_project(client, db_session)
     first = _run(client, project_id, "сравнить цены")
     second = _run(client, project_id, "сравнить цены")
+    for item in agents_repo.list_recommendations(
+        db_session, UUID(project_id), run_id=UUID(second["run_id"])
+    ):
+        item.title = "  " + item.title.upper().replace(" ", "   ") + "  "
+    db_session.commit()
 
-    body = client.get(
+    response = client.get(
         f"/api/v1/projects/{project_id}/reports/compare",
         params={"left": first["run_id"], "right": second["run_id"]},
-    ).json()
+    )
 
+    assert response.status_code == 200
+    body = response.json()
     assert body["left"]["recommendations"] == len(first["recommendations"])
     assert body["only_left"] == []
     assert body["only_right"] == []
+    assert len(body["same_recommendations"]) == len(first["recommendations"])
     assert body["same_recommendations"] == sorted(body["same_recommendations"])
 
 

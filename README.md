@@ -47,7 +47,15 @@
 
    - Интерфейс: <http://127.0.0.1:8501>
    - Swagger-документация API: <http://127.0.0.1:8000/docs>
-   - Демо-сайты: <http://127.0.0.1:8081/own-store/> -сайт моего бизнеса и <http://127.0.0.1:8081/competitor-a/> - сайт конкурента
+   - Демо-сайты: <http://127.0.0.1:8081/own-store/> — сайт своего бизнеса и <http://127.0.0.1:8081/competitor-a/> — сайт конкурента
+   - [Langfuse Cloud](https://cloud.langfuse.com) — наблюдение за прогоном агента; адрес сервиса задаёт `LANGFUSE_HOST`.
+   - [Показ свежего трейса и Precision / Recall](#показ-трейса-и-метрик-на-защите) — команды для терминала и ссылки на результат.
+   - [Оценка поиска в Swagger](http://127.0.0.1:8000/docs#/Индекс%20текстов) и [описание метрик](docs/EVALUATION.md).
+
+   Ссылки «открыть карточку» на странице «Сравнение с рынком» используют `localhost:8081`:
+   например, `http://competitor-b/catalog/frame-13x18.html` открывается в браузере как
+   <http://localhost:8081/competitor-b/catalog/frame-13x18.html>. Имена `own-store` и
+   `competitor-a/b/c` используются для сбора внутри Docker.
 
 3. Чтобы получить заполненный проект для показа, запустите сквозной сценарий. Он создаёт
    отдельный проект `Smoke clean room` и выполняет сбор каталога, подтверждение сравнимых товаров,
@@ -94,6 +102,55 @@
 
 Подробные примеры отдельных API-сценариев приведены ниже. Готовый [демо-ролик](docs/demo/demo.mp4)
 показывает основной поток за 4 минуты 12 секунд.
+
+### Показ трейса и метрик на защите
+
+После шагов 1–3 выше выполните блок целиком в терминале из корня проекта. Он выбирает
+самый новый проект `Smoke clean room` из API, запускает новый анализ и выводит ссылку
+на его трейс. Затем оценивает поиск по уже собранным отзывам. Ручной ввод ID не нужен.
+
+```bash
+PROJECT=$(curl -fsS http://127.0.0.1:8000/api/v1/projects | python3 -c '
+import json, sys
+projects = [p for p in json.load(sys.stdin) if p["name"] == "Smoke clean room"]
+if not projects:
+    sys.exit("Сначала запустите scripts/smoke.py по шагу 3")
+print(max(projects, key=lambda p: p["created_at"])["id"])
+')
+if [ -n "$PROJECT" ]; then
+  curl -fsS --max-time 600 -X POST "http://127.0.0.1:8000/api/v1/projects/$PROJECT/research/run" \
+    -H 'Content-Type: application/json' \
+    -d '{"question":"полный обзор категории","need_prices":true,"need_reviews":true}' \
+    | python3 -c '
+import json, sys
+r = json.load(sys.stdin)
+print("Статус:", r["status"], "| вызовы модели:", r["llm_calls"])
+print("Открыть трейс:", r.get("trace_url") or "нет ссылки — проверьте настройки Langfuse")
+'
+  curl -fsS --max-time 600 "http://127.0.0.1:8000/api/v1/projects/$PROJECT/search/evaluation?split=holdout&k=10" \
+    | python3 -c '
+import json, sys
+r = json.load(sys.stdin)
+print("Вопросов:", r["queries"], "| K:", r["k"])
+print("Precision@10: {:.1%} | Recall@10: {:.1%} | MRR: {:.2f}".format(r["precision"], r["recall"], r["mrr"]))
+for q in r["per_query"]:
+    print(q["query"], "— найдено", q["relevant_found"], "из", q["relevant_total"])
+'
+fi
+```
+
+Откройте выведенную ссылку в браузере и войдите в Langfuse с доступом к проекту.
+В трейсе покажите этапы графа, вызовы инструментов и длительность. Для записи нужны
+`LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY` и корректный `LANGFUSE_HOST` в `.env`;
+после изменения пересоздайте API командой `docker compose up -d --force-recreate api`.
+Для вызова внешней модели отдельно нужен `LLM_API_KEY`. Ключи в терминал выводить не нужно.
+
+Precision@10 показывает долю подходящих отзывов среди первых десяти результатов,
+Recall@10 — долю найденных среди всех подходящих, MRR — насколько высоко расположен
+первый подходящий результат. Это оценка поиска на восьми вопросах синтетического
+набора `holdout`. Примеры по каждому вопросу выводятся той же командой.
+Если нужен полный JSON, выполните в том же терминале
+`curl -fsS "http://127.0.0.1:8000/api/v1/projects/$PROJECT/search/evaluation?split=holdout&k=10" | python3 -m json.tool`.
 
 ## Где используются инструменты LLM-инженера
 

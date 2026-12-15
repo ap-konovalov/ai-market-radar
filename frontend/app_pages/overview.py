@@ -4,8 +4,8 @@ from datetime import datetime
 from decimal import Decimal
 
 import streamlit as st
-
 from utils.api import ApiError, get_json
+from utils.links import browser_url
 
 st.title("Сравнение с рынком")
 st.caption(
@@ -80,7 +80,10 @@ def reason_label(code: str) -> str:
     """Объясняет простыми словами, почему товар не сравнивается и что проверить."""
     labels = {
         "no_pair": "Не нашли такой товар у конкурентов. Проверьте, собраны ли их сайты.",
-        "not_confirmed": "Товары ещё не подтверждены как пара. Проверьте их на странице «Сравнение товаров».",
+        "not_confirmed": (
+            "Товары ещё не подтверждены как пара. "
+            "Проверьте их на странице «Сравнение товаров»."
+        ),
         "stale": "Цена давно не обновлялась. Повторите сбор сайта.",
         "from_price": "На сайте указана цена «от…», точную сумму сравнить нельзя.",
         "missing_price": "На странице не удалось найти цену.",
@@ -107,7 +110,7 @@ def product_details(item: dict) -> None:
         details = f"{role}: {money(offer['price'], offer['currency'])}{freshness}"
         if offer["production_time_days"] is not None:
             details += f" · изготовление: {offer['production_time_days']} дн."
-        st.markdown(f"- {details} · [открыть карточку]({offer['source_url']})")
+        st.markdown(f"- {details} · [открыть карточку]({browser_url(offer['source_url'])})")
 
 
 st.subheader("Цены на ваши товары")
@@ -188,7 +191,9 @@ else:
             for row in changed
         }
         st.line_chart(series, height=280)
-        st.caption("График показывает цену на дату сбора. По ссылке можно проверить карточку товара.")
+        st.caption(
+            "График показывает цену на дату сбора. По ссылке можно проверить карточку товара."
+        )
         for row in changed:
             change = row["net_change"]
             summary = f"{row['title']} · {row['source_title']}"
@@ -196,7 +201,7 @@ else:
                 summary += f" · изменение за период: {change}"
             if row["price_type_changed"]:
                 summary += " · цену стали указывать иначе, например «от…» вместо точной суммы"
-            st.markdown(f"- {summary} · [открыть карточку]({row['source_url']})")
+            st.markdown(f"- {summary} · [открыть карточку]({browser_url(row['source_url'])})")
 
 st.subheader("Сколько ваших товаров удалось сравнить")
 coverage = report["coverage"]
@@ -236,7 +241,7 @@ else:
                 example_price = f"{Decimal(example['price']):,.0f}".replace(",", " ")
                 st.markdown(
                     f"- {example['title']} · цена {example_price} "
-                    f"· [открыть карточку]({example['url']})"
+                    f"· [открыть карточку]({browser_url(example['url'])})"
                 )
 
 if selected_skipped:

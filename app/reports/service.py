@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import asdict, dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 
 from sqlalchemy.orm import Session
 
@@ -211,6 +211,11 @@ def price_history_series(db: Session, project_id: uuid.UUID, limit: int = 500) -
                 {"listing_id": str(listing_id), "title": entry.title, "points": points}
             )
     return series
+
+
+def _norm(title: str) -> str:
+    """Нормализует регистр и пробелы заголовка для сравнения рекомендаций."""
+    return " ".join(title.casefold().split())
 
 
 def compare_runs(db: Session, project_id: uuid.UUID, left: uuid.UUID, right: uuid.UUID) -> dict:
